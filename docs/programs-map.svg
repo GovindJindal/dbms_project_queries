@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 610" width="1200" height="610" role="img" aria-labelledby="title desc">
+  <title id="title">Phase 4 stored programs and the tables they use</title>
+  <desc id="desc">Procedures and cursor programs on the left read and write the tables on the right and call the two functions at the bottom. Every UPDATE on part fires the two triggers, which validate the row and write price changes to audit_entry.</desc>
+  <defs>
+    <style>
+      .h{font:700 22px ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#e6edf3}
+      .sub{font:13px ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#8b949e}
+      .t{font:600 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#e6edf3}
+      .s{font:12px ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#8b949e}
+      .tag{font:600 10px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em}
+      .tb{font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#c9d1d9}
+      .lbl{font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#8b949e}
+      .card{fill:#161b22;stroke:#30363d;stroke-width:1.5}
+      .tcard{fill:#0f1a14;stroke:#238636;stroke-width:1.5}
+      .wire{fill:none;stroke:#30363d;stroke-width:1.6}
+    </style>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- programs to tables -->
+    <path id="p1a" d="M350 125 C 600 125 600 116 880 116"/>
+    <path id="p1b" d="M350 133 C 600 133 600 166 880 166"/>
+    <path id="p1c" d="M350 141 C 610 141 610 262 880 262"/>
+    <path id="p2a" d="M350 205 C 600 205 600 214 880 214"/>
+    <path id="c1a" d="M350 283 C 600 283 600 220 880 220"/>
+    <path id="c2a" d="M350 366 C 610 366 610 318 880 318"/>
+    <path id="c2b" d="M350 374 C 640 374 640 270 880 270"/>
+    <!-- programs to functions -->
+    <path id="p2f1" d="M350 218 C 420 218 420 452 480 452"/>
+    <path id="p2f2" d="M350 226 C 410 226 410 532 480 532"/>
+    <path id="c1f1" d="M350 292 C 435 292 435 458 480 458"/>
+    <path id="c1f2" d="M350 300 C 425 300 425 538 480 538"/>
+    <!-- functions to tables -->
+    <path id="f1t" d="M750 455 C 820 455 820 326 880 326"/>
+    <path id="f2t" d="M750 535 C 850 535 850 122 880 122"/>
+    <!-- triggers -->
+    <path id="tg1" d="M1020 420 V 340"/>
+    <path id="tg2" d="M1160 455 H 1180 V 266 H 1164"/>
+  </defs>
+
+  <rect width="1200" height="610" rx="18" fill="#0d1117"/>
+  <text class="h" x="40" y="44">Phase 4 · Stored programs on srent_phase3</text>
+  <text class="sub" x="40" y="66">Programs (left) change the tables (right) and call the functions (bottom). Every UPDATE on part runs through both triggers.</text>
+
+  <g>
+    <use href="#p1a" xlink:href="#p1a" class="wire"/><use href="#p1b" xlink:href="#p1b" class="wire"/><use href="#p1c" xlink:href="#p1c" class="wire"/>
+    <use href="#p2a" xlink:href="#p2a" class="wire"/><use href="#c1a" xlink:href="#c1a" class="wire"/>
+    <use href="#c2a" xlink:href="#c2a" class="wire"/><use href="#c2b" xlink:href="#c2b" class="wire"/>
+    <use href="#p2f1" xlink:href="#p2f1" class="wire" stroke="#3b2f63"/><use href="#p2f2" xlink:href="#p2f2" class="wire" stroke="#3b2f63"/>
+    <use href="#c1f1" xlink:href="#c1f1" class="wire" stroke="#3b2f63"/><use href="#c1f2" xlink:href="#c1f2" class="wire" stroke="#3b2f63"/>
+    <use href="#f1t" xlink:href="#f1t" class="wire" stroke="#3b2f63"/><use href="#f2t" xlink:href="#f2t" class="wire" stroke="#3b2f63"/>
+    <use href="#tg1" xlink:href="#tg1" class="wire" stroke="#f85149" stroke-dasharray="5 5"/>
+    <use href="#tg2" xlink:href="#tg2" class="wire" stroke="#f85149" stroke-dasharray="5 5"/>
+  </g>
+
+  <!-- programs -->
+  <rect class="card" x="40" y="96" width="310" height="68" rx="12"/>
+  <text class="tag" x="58" y="118" fill="#60a5fa">PROCEDURE 1</text>
+  <text class="t" x="58" y="140">sp_review_dealer</text>
+  <text class="s" x="58" y="156">approve / reject in 1 transaction</text>
+
+  <rect class="card" x="40" y="176" width="310" height="68" rx="12"/>
+  <text class="tag" x="58" y="198" fill="#60a5fa">PROCEDURE 2</text>
+  <text class="t" x="58" y="220">sp_save_part_for_dealer</text>
+  <text class="s" x="58" y="236">add or update a saved part</text>
+
+  <rect class="card" x="40" y="256" width="310" height="68" rx="12"/>
+  <text class="tag" x="58" y="278" fill="#2dd4bf">CURSOR 1</text>
+  <text class="t" x="58" y="300">sp_dealer_quotation</text>
+  <text class="s" x="58" y="316">row-by-row quotation with GST</text>
+
+  <rect class="card" x="40" y="336" width="310" height="68" rx="12"/>
+  <text class="tag" x="58" y="358" fill="#2dd4bf">CURSOR 2</text>
+  <text class="t" x="58" y="380">sp_flag_incomplete_parts</text>
+  <text class="s" x="58" y="396">flag parts with missing data</text>
+
+  <!-- functions -->
+  <rect class="card" x="480" y="420" width="270" height="68" rx="12"/>
+  <text class="tag" x="498" y="442" fill="#a78bfa">FUNCTION 1</text>
+  <text class="t" x="498" y="464">fn_line_value_with_gst</text>
+  <text class="s" x="498" y="480">price × qty × (1 + GST %)</text>
+
+  <rect class="card" x="480" y="500" width="270" height="68" rx="12"/>
+  <text class="tag" x="498" y="522" fill="#a78bfa">FUNCTION 2</text>
+  <text class="t" x="498" y="544">fn_dealer_access</text>
+  <text class="s" x="498" y="560">ALLOWED · PENDING · REJECTED …</text>
+
+  <!-- tables -->
+  <text class="tag" x="880" y="88" fill="#3fb950">TABLES</text>
+  <rect class="tcard" x="880" y="96" width="280" height="40" rx="10"/><text class="tb" x="898" y="121">dealer</text>
+  <rect class="tcard" x="880" y="146" width="280" height="40" rx="10"/><text class="tb" x="898" y="171">notification</text>
+  <rect class="tcard" x="880" y="196" width="280" height="40" rx="10"/><text class="tb" x="898" y="221">saved_item</text>
+  <rect class="tcard" x="880" y="246" width="280" height="40" rx="10"/><text class="tb" x="898" y="271">audit_entry</text>
+  <rect class="tcard" x="880" y="296" width="280" height="44" rx="10"/><text class="tb" x="898" y="323">part</text>
+
+  <!-- triggers -->
+  <rect class="card" x="880" y="420" width="280" height="76" rx="12" stroke="#f85149"/>
+  <text class="tag" x="898" y="442" fill="#f85149">TRIGGERS ON part</text>
+  <text class="t" x="898" y="464">trg_part_before_update</text>
+  <text class="t" x="898" y="484">trg_part_after_update</text>
+  <text class="lbl" x="1030" y="384">every UPDATE</text>
+  <text class="lbl" x="1010" y="520">AFTER UPDATE → audit_entry</text>
+
+  <g filter="url(#glow)">
+    <circle r="4.5" fill="#60a5fa"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p1a" xlink:href="#p1a"/></animateMotion></circle>
+    <circle r="4.5" fill="#60a5fa"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#p1c" xlink:href="#p1c"/></animateMotion></circle>
+    <circle r="4.5" fill="#60a5fa"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite"><mpath href="#p2a" xlink:href="#p2a"/></animateMotion></circle>
+    <circle r="4.5" fill="#2dd4bf"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#c1a" xlink:href="#c1a"/></animateMotion></circle>
+    <circle r="4.5" fill="#2dd4bf"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite"><mpath href="#c2a" xlink:href="#c2a"/></animateMotion></circle>
+    <circle r="4" fill="#a78bfa"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#c1f1" xlink:href="#c1f1"/></animateMotion></circle>
+    <circle r="4" fill="#a78bfa"><animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite"><mpath href="#p2f2" xlink:href="#p2f2"/></animateMotion></circle>
+    <circle r="4" fill="#a78bfa"><animateMotion dur="2s" begin="0.3s" repeatCount="indefinite"><mpath href="#f2t" xlink:href="#f2t"/></animateMotion></circle>
+    <circle r="4" fill="#a78bfa"><animateMotion dur="1.6s" begin="0.7s" repeatCount="indefinite"><mpath href="#f1t" xlink:href="#f1t"/></animateMotion></circle>
+    <circle r="4.5" fill="#f85149"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#tg1" xlink:href="#tg1"/></animateMotion></circle>
+    <circle r="4.5" fill="#f85149"><animateMotion dur="2s" begin="0.5s" repeatCount="indefinite"><mpath href="#tg2" xlink:href="#tg2"/></animateMotion></circle>
+  </g>
+</svg>

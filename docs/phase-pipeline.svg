@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="title desc">
+  <title id="title">DBMS project pipeline, Phase 1 to Phase 4</title>
+  <desc id="desc">Phase 1 case study feeds the Phase 2 ER model and 28 tables, which is normalized in Phase 3 to BCNF and 3NF with sample data, on which Phase 4 adds eight stored programs. The SQL files of each phase run in order against MySQL.</desc>
+  <defs>
+    <style>
+      .h{font:700 22px ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#e6edf3}
+      .sub{font:13px ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#8b949e}
+      .t{font:600 17px ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#e6edf3}
+      .s{font:12.5px ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#8b949e}
+      .tag{font:600 10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em}
+      .row{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#c9d1d9}
+      .lbl{font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#8b949e}
+      .card{fill:#161b22;stroke:#30363d;stroke-width:1.5}
+      .wire{fill:none;stroke:#30363d;stroke-width:2}
+      .dash{fill:none;stroke-width:1.5;stroke-dasharray:5 5}
+    </style>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="a1" d="M290 175 H 320"/>
+    <path id="a2" d="M570 175 H 600"/>
+    <path id="a3" d="M850 175 H 880"/>
+    <path id="db" d="M745 262 C 745 330 600 330 600 372"/>
+    <path id="db2" d="M1025 262 C 1025 330 600 330 600 372"/>
+    <path id="db1" d="M445 262 C 445 330 600 330 600 372"/>
+  </defs>
+
+  <rect width="1200" height="470" rx="18" fill="#0d1117"/>
+  <text class="h" x="40" y="44">Project pipeline · Phase 1 → Phase 4</text>
+  <text class="sub" x="40" y="66">Each phase builds on the one before it. Moving dots show the order in which the work and the SQL files flow.</text>
+
+  <!-- wires -->
+  <use href="#a1" xlink:href="#a1" class="wire"/>
+  <use href="#a2" xlink:href="#a2" class="wire"/>
+  <use href="#a3" xlink:href="#a3" class="wire"/>
+  <use href="#db1" xlink:href="#db1" class="dash" stroke="#2dd4bf"/>
+  <use href="#db" xlink:href="#db" class="dash" stroke="#a78bfa"/>
+  <use href="#db2" xlink:href="#db2" class="dash" stroke="#f59e0b"/>
+
+  <!-- phase 1 -->
+  <rect class="card" x="40" y="95" width="250" height="167" rx="14"/>
+  <text class="tag" x="60" y="122" fill="#60a5fa">PHASE 1</text>
+  <text class="t" x="60" y="147">Case study</text>
+  <text class="s" x="60" y="170">Business, users, workflows</text>
+  <text class="s" x="60" y="189">and rules BR-01 … BR-47</text>
+  <text class="row" x="60" y="222">no SQL</text>
+  <text class="lbl" x="60" y="244">→ requirements</text>
+
+  <!-- phase 2 -->
+  <rect class="card" x="320" y="95" width="250" height="167" rx="14"/>
+  <text class="tag" x="340" y="122" fill="#2dd4bf">PHASE 2</text>
+  <text class="t" x="340" y="147">ER model → tables</text>
+  <text class="s" x="340" y="170">16 entities, 24 relationships</text>
+  <text class="s" x="340" y="189">28 tables, 4 views</text>
+  <text class="row" x="340" y="222">Phase2_tables.sql</text>
+  <text class="lbl" x="340" y="244">db: srent_phase2</text>
+
+  <!-- phase 3 -->
+  <rect class="card" x="600" y="95" width="250" height="167" rx="14"/>
+  <text class="tag" x="620" y="122" fill="#a78bfa">PHASE 3</text>
+  <text class="t" x="620" y="147">Normalization</text>
+  <text class="s" x="620" y="170">33 FDs, 1NF → 2NF → 3NF → BCNF</text>
+  <text class="s" x="620" y="189">27 tables BCNF, part 3NF</text>
+  <text class="row" x="620" y="216">Phase3_tables.sql</text>
+  <text class="row" x="620" y="234">Phase3_queries.sql</text>
+  <text class="lbl" x="620" y="252">db: srent_phase3</text>
+
+  <!-- phase 4 -->
+  <rect class="card" x="880" y="95" width="280" height="167" rx="14"/>
+  <text class="tag" x="900" y="122" fill="#f59e0b">PHASE 4</text>
+  <text class="t" x="900" y="147">Stored programs</text>
+  <text class="s" x="900" y="170">2 cursors · 2 procedures</text>
+  <text class="s" x="900" y="189">2 functions · 2 triggers</text>
+  <text class="row" x="900" y="216">Phase4_programs.sql</text>
+  <text class="row" x="900" y="234">Phase4_demo.sql</text>
+  <text class="lbl" x="900" y="252">on db: srent_phase3</text>
+
+  <!-- mysql -->
+  <rect class="card" x="430" y="372" width="340" height="70" rx="14" stroke="#3fb950"/>
+  <text class="tag" x="450" y="398" fill="#3fb950">MYSQL 8+</text>
+  <text class="t" x="450" y="422">srent_phase2 · srent_phase3</text>
+  <text class="lbl" x="390" y="318">CREATE TABLE</text>
+  <text class="lbl" x="530" y="292">CREATE + INSERT + CHECK</text>
+  <text class="lbl" x="905" y="345">CREATE PROCEDURE / TRIGGER</text>
+
+  <!-- dots -->
+  <g filter="url(#glow)">
+    <circle r="5" fill="#60a5fa"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#a1" xlink:href="#a1"/></animateMotion></circle>
+    <circle r="5" fill="#2dd4bf"><animateMotion dur="1.6s" begin="0.5s" repeatCount="indefinite"><mpath href="#a2" xlink:href="#a2"/></animateMotion></circle>
+    <circle r="5" fill="#a78bfa"><animateMotion dur="1.6s" begin="1s" repeatCount="indefinite"><mpath href="#a3" xlink:href="#a3"/></animateMotion></circle>
+    <circle r="4" fill="#2dd4bf"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#db1" xlink:href="#db1"/></animateMotion></circle>
+    <circle r="4" fill="#a78bfa"><animateMotion dur="2.6s" begin="0.8s" repeatCount="indefinite"><mpath href="#db" xlink:href="#db"/></animateMotion></circle>
+    <circle r="4" fill="#f59e0b"><animateMotion dur="2.6s" begin="1.6s" repeatCount="indefinite"><mpath href="#db2" xlink:href="#db2"/></animateMotion></circle>
+  </g>
+</svg>
